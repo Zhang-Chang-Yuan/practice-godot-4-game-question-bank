@@ -1,0 +1,62 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/boss.tscn" id="3_boss"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_main")
+
+[node name="BG" type="ColorRect" parent="."]
+offset_right = 960.0
+offset_bottom = 600.0
+color = Color(0.07, 0.06, 0.1, 1)
+mouse_filter = 2
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+unique_name_in_owner = true
+position = Vector2(480, 500)
+
+[node name="Boss" parent="." instance=ExtResource("3_boss")]
+unique_name_in_owner = true
+position = Vector2(480, 140)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="BossBar" type="ProgressBar" parent="UI"]
+unique_name_in_owner = true
+offset_left = 180.0
+offset_top = 18.0
+offset_right = 780.0
+offset_bottom = 44.0
+max_value = 200.0
+value = 200.0
+
+[node name="HpLabel" type="Label" parent="UI"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 160.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 18
+text = "HP 6"
+
+[node name="Result" type="Label" parent="UI"]
+unique_name_in_owner = true
+offset_left = 200.0
+offset_top = 250.0
+offset_right = 760.0
+offset_bottom = 330.0
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+theme_override_font_sizes/font_size = 30
+text = ""
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="UI"]
+unique_name_in_owner = true
+offset_left = 24.0
+offset_top = 548.0
+offset_right = 940.0
+offset_bottom = 590.0
+theme_override_colors/font_color = Color(0.9, 0.6, 0.3, 1)
+text = "WASD 移动，按住空格射击（自动瞄准 Boss）。TODO V17 没写完时：Boss 不放弹幕、打不死"

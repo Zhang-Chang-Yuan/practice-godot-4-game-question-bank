@@ -1,0 +1,39 @@
+{
+  "start": "intro",
+  "nodes": {
+    "intro": {
+      "speaker": "技师 阿岚",
+      "text": "你就是新来的？星港的护盾只剩 12% 了，得有人去塔顶。",
+      "next": "ask"
+    },
+    "ask": {
+      "speaker": "技师 阿岚",
+      "text": "两条路：坐升降梯，或者从维修井爬上去。你选哪个？",
+      "choices": [
+        {
+          "text": "坐升降梯（稳）",
+          "next": "elevator"
+        },
+        {
+          "text": "爬维修井（快）",
+          "next": "shaft"
+        }
+      ]
+    },
+    "elevator": {
+      "speaker": "技师 阿岚",
+      "text": "行，稳一点。升降梯在左舷，路上别停。",
+      "next": "end"
+    },
+    "shaft": {
+      "speaker": "技师 阿岚",
+      "text": "有种。井里有点黑，头灯记得开。",
+      "next": "end"
+    },
+    "end": {
+      "speaker": "技师 阿岚",
+      "text": "上去就知道了。祝你好运。",
+      "next": ""
+    }
+  }
+}

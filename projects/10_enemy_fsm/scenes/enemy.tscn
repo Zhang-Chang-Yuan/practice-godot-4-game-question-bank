@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/enemy_machine.gd" id="2_machine"]
+[ext_resource type="Script" path="res://scripts/patrol_state.gd" id="3_patrol"]
+[ext_resource type="Script" path="res://scripts/chase_state.gd" id="4_chase"]
+[ext_resource type="Script" path="res://scripts/attack_state.gd" id="5_attack"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e"]
+size = Vector2(40, 40)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vision"]
+radius = 210.0
+
+[node name="Enemy" type="CharacterBody2D"]
+script = ExtResource("1_enemy")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.9, 0.35, 0.4, 1)
+polygon = PackedVector2Array(-20, -20, 20, -20, 0, 20)
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_e")
+
+[node name="Vision" type="Area2D" parent="."]
+
+[node name="Shape" type="CollisionShape2D" parent="Vision"]
+shape = SubResource("CircleShape2D_vision")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("enemy")]
+script = ExtResource("2_machine")
+enemy = NodePath("..")
+
+[node name="Patrol" type="Node" parent="StateMachine"]
+script = ExtResource("3_patrol")
+
+[node name="Chase" type="Node" parent="StateMachine"]
+script = ExtResource("4_chase")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("5_attack")
