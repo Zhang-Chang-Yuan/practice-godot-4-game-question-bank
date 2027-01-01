@@ -41,7 +41,7 @@
 | 01 | 16 | `questions/01/16_rhythm_game` | 节奏判定 | ★★★★☆ | 3 |
 | 01 | 17 | `questions/01/17_boss_fight` | Boss 战（综合） | ★★★★★ | 4 |
 
-**TODO 合计 58 处。** 当前 17 题全部归入第 01 期；题面在 `questions/`，验收标准在 `questions/self-check-anchors.md`。
+**TODO 合计 58 处。** 当前 17 题全部归入第 01 期；出题范围在 `questions/`，每题具体题面与自查锚点在 `questions/01/<题目>/README.md`。
 
 ---
 
@@ -53,7 +53,7 @@ practice-godot-4-game-question-bank/
 ├─ references.md             ← 16 个 GitHub 游戏仓库 + 官方文档（全部验证过 200）
 ├─ questions/                ← 题目根目录（questions 是期目录的父级）
 │   ├─ 01/                   ← 第 01 期（当前 17 题全部归入本期）
-│   │   ├─ 01_platformer_move/
+│   │   ├─ 01_platformer_move/   ← 题目目录：README.md + Godot 工程
 │   │   ├─ 02_coin_collect/
 │   │   ├─ 03_bullet_shoot/
 │   │   ├─ 04_hit_feedback/
@@ -70,24 +70,24 @@ practice-godot-4-game-question-bank/
 │   │   ├─ 15_fps_3d/
 │   │   ├─ 16_rhythm_game/
 │   │   └─ 17_boss_fight/
-│   ├─ index.md
-│   ├─ L1-controls-and-basics.md
-│   ├─ L2-game-ui.md
-│   ├─ L3-system-architecture.md
-│   ├─ L4-advanced-gameplay.md
-│   ├─ L5-comprehensive.md
-│   └─ self-check-anchors.md
+│   ├─ index.md              ← 总索引
+│   ├─ L1-controls-and-basics.md   ← 出题范围
+│   ├─ L2-game-ui.md               ← 出题范围
+│   ├─ L3-system-architecture.md   ← 出题范围
+│   ├─ L4-advanced-gameplay.md     ← 出题范围
+│   └─ L5-comprehensive.md         ← 出题范围
 └─ tools/
     ├─ check-todos.sh
     └─ run-all.sh
 ```
 
-> 目录层级为 `questions/<期>/<题目>/`：`questions/` 是父级，期目录使用两位数字 `01`–`99`，每期内每题一个独立文件夹。当前 17 题全部属于第 01 期；后续新增题目时，在 `questions/` 下新建下一期（如 `questions/02/`），或继续放入 `questions/01/`。
+> 目录层级为 `questions/<期>/<题目>/`：`questions/` 根目录只保留出题范围与总索引；每道题的具体内容（场景、要求、知识点、TODO 清单、易踩坑、自查锚点）放在该题目目录的 `README.md` 中。当前 17 题全部属于第 01 期；后续新增题目时，在 `questions/` 下新建下一期（如 `questions/02/`），或继续放入 `questions/01/`。
 
-单个工程内部：
+单个题目目录内部：
 
 ```
 0X_xxx/
+├─ README.md            本题题面 + TODO 清单 + 自查锚点
 ├─ project.godot
 ├─ scenes/*.tscn        场景（节点树/碰撞/UI 已搭好）
 ├─ scripts/*.gd         TODO 在这里
@@ -102,8 +102,8 @@ practice-godot-4-game-question-bank/
 
 1. Godot 项目管理器 → 导入 → 选 `questions/01/01_platformer_move/project.godot`（其他题目同理：`questions/期/题目文件夹/project.godot`）。
 2. **先 F5 跑一遍**：功能是残的（敌人不动、按钮没反应），这就是你要补的地方。
-3. 打开 `questions/` 下对应题面（如 `questions/L1-controls-and-basics.md`）看本题要求，再打开 `scripts/*.gd` 搜 `TODO V01-1`。
-4. 每补完一处，回游戏里对照 `questions/self-check-anchors.md` 的现象验证。
+3. 打开本题目录下的 `README.md`（如 `questions/01/01_platformer_move/README.md`）看题面与 TODO 清单，再打开 `scripts/*.gd` 搜 `TODO V01-1`。
+4. 每补完一处，回游戏里对照本题 `README.md` 末尾「自查锚点」的现象验证。
 5. 收尾：实现代码 + 删掉那行 TODO 注释和 `push_warning(...)`。
 
 命令行：
@@ -169,20 +169,26 @@ bash tools/run-all.sh /path/to/godot                            # 全部题目�
 ## 八、后续加题约定
 
 ```text
-questions/              ← 题目根目录（父级）
-├─ 01/                  ← 第 01 期（当前 17 题）
+questions/                     ← 出题范围与题目根目录
+├─ index.md                    ← 总索引
+├─ L1-controls-and-basics.md   ← 出题范围
+├─ ...
+├─ 01/                         ← 第 01 期（当前 17 题）
 │  ├─ 01_platformer_move/
-│  ├─ 02_coin_collect/
+│  │  ├─ README.md             ← 本题具体内容 + 自查锚点
+│  │  └─ project.godot
 │  └─ ...
-└─ 02/                  ← 后续新增的第 02 期
+└─ 02/                         ← 后续新增的第 02 期
    ├─ 01_新题目/
+   │  ├─ README.md
+   │  └─ project.godot
    └─ 02_新题目/
 ```
 
 - 当前 17 题全部归入 `questions/01/`。
 - 新增一期：在 `questions/` 下创建下一个两位数字目录（如 `questions/02/`）。
-- 新增一道题：在对应期目录下再建一个题目文件夹，保持独立 Godot 工程，方便单独 F5 运行。
+- 新增一道题：在对应期目录下建题目文件夹；具体题面、TODO 清单、自查锚点写入该目录 `README.md`，Godot 工程也放在同一目录。
+- 出题范围与总索引维护在 `questions/` 根目录（`index.md`、`L1...` 等文档）。
 - `tools/check-todos.sh` 和 `tools/run-all.sh` 会自动扫描 `questions/01`–`questions/99` 中包含 `project.godot` 的题目文件夹。
-- 登记题目时更新 `questions/index.md`；需要验收锚点时更新 `questions/self-check-anchors.md`。
 
 祝顺利。

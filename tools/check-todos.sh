@@ -35,5 +35,5 @@ done
 echo
 echo "剩余 TODO 合计: $total"
 if [ "$total" -eq 0 ]; then
-  echo "可以按 questions/self-check-anchors.md 逐条验收了。"
+  echo "可以按各题目目录 README.md 的自查锚点逐条验收了。"
 fi
