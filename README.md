@@ -21,27 +21,27 @@
 
 ## 二、17 题一览
 
-| # | 工程 | 类型 | 难度 | TODO |
-| --- | --- | --- | --- | --- |
-| 01 | platformer_move | 2D 平台跳跃 | ★★☆☆☆ | 3 |
-| 02 | coin_collect | 收集/拾取 | ★★☆☆☆ | 3 |
-| 03 | bullet_shoot | 俯视射击 | ★★☆☆☆ | 4 |
-| 04 | hit_feedback | 受击反馈（HUD+着色器+镜头） | ★★★☆☆ | 4 |
-| 05 | main_menu | 主菜单/场景切换 | ★★☆☆☆ | 4 |
-| 06 | inventory_grid | 背包拖放 | ★★★☆☆ | 3 |
-| 07 | dialogue_box | 对话系统 | ★★★☆☆ | 4 |
-| 08 | pause_settings | 暂停与设置 | ★★★☆☆ | 4 |
-| 09 | game_manager | 全局管理器 | ★★★☆☆ | 4 |
-| 10 | enemy_fsm | 敌人 AI 状态机 | ★★★★☆ | 3 |
-| 11 | save_slots | 多存档槽 | ★★★☆☆ | 4 |
-| 12 | item_resource | 物品资源与掉落 | ★★★☆☆ | 2 |
-| 13 | astar_dungeon | 地牢寻路 | ★★★★☆ | 3 |
-| 14 | tower_defense | 塔防 | ★★★★☆ | 3 |
-| 15 | fps_3d | 3D 第一人称 | ★★★★☆ | 3 |
-| 16 | rhythm_game | 节奏判定 | ★★★★☆ | 3 |
-| 17 | boss_fight | Boss 战（综合） | ★★★★★ | 4 |
+| 期 | # | 工程 | 类型 | 难度 | TODO |
+| --- | --- | --- | --- | --- | --- |
+| 01 | 01 | 01_platformer_move | 2D 平台跳跃 | ★★☆☆☆ | 3 |
+| 01 | 02 | 02_coin_collect | 收集/拾取 | ★★☆☆☆ | 3 |
+| 01 | 03 | 03_bullet_shoot | 俯视射击 | ★★☆☆☆ | 4 |
+| 01 | 04 | 04_hit_feedback | 受击反馈（HUD+着色器+镜头） | ★★★☆☆ | 4 |
+| 02 | 05 | 05_main_menu | 主菜单/场景切换 | ★★☆☆☆ | 4 |
+| 02 | 06 | 06_inventory_grid | 背包拖放 | ★★★☆☆ | 3 |
+| 02 | 07 | 07_dialogue_box | 对话系统 | ★★★☆☆ | 4 |
+| 02 | 08 | 08_pause_settings | 暂停与设置 | ★★★☆☆ | 4 |
+| 03 | 09 | 09_game_manager | 全局管理器 | ★★★☆☆ | 4 |
+| 03 | 10 | 10_enemy_fsm | 敌人 AI 状态机 | ★★★★☆ | 3 |
+| 03 | 11 | 11_save_slots | 多存档槽 | ★★★☆☆ | 4 |
+| 03 | 12 | 12_item_resource | 物品资源与掉落 | ★★★☆☆ | 2 |
+| 04 | 13 | 13_astar_dungeon | 地牢寻路 | ★★★★☆ | 3 |
+| 04 | 14 | 14_tower_defense | 塔防 | ★★★★☆ | 3 |
+| 04 | 15 | 15_fps_3d | 3D 第一人称 | ★★★★☆ | 3 |
+| 05 | 16 | 16_rhythm_game | 节奏判定 | ★★★★☆ | 3 |
+| 05 | 17 | 17_boss_fight | Boss 战（综合） | ★★★★★ | 4 |
 
-**TODO 合计 58 处。** 题面在 `questions/`，验收标准在 `questions/self-check-anchors.md`。
+**TODO 合计 58 处。** 每期题面在对应期目录的 `README.md`，验收标准在 `questions/self-check-anchors.md`。
 
 ---
 
@@ -51,19 +51,42 @@
 practice-godot-4-game-question-bank/
 ├─ README.md
 ├─ references.md             ← 16 个 GitHub 游戏仓库 + 官方文档（全部验证过 200）
+├─ 01/                       ← 第 01 期（第 01~04 题）
+│   ├─ README.md             ← 本期题面
+│   ├─ 01_platformer_move/
+│   ├─ 02_coin_collect/
+│   ├─ 03_bullet_shoot/
+│   └─ 04_hit_feedback/
+├─ 02/                       ← 第 02 期（第 05~08 题）
+│   ├─ README.md
+│   ├─ 05_main_menu/
+│   ├─ 06_inventory_grid/
+│   ├─ 07_dialogue_box/
+│   └─ 08_pause_settings/
+├─ 03/                       ← 第 03 期（第 09~12 题）
+│   ├─ README.md
+│   ├─ 09_game_manager/
+│   ├─ 10_enemy_fsm/
+│   ├─ 11_save_slots/
+│   └─ 12_item_resource/
+├─ 04/                       ← 第 04 期（第 13~15 题）
+│   ├─ README.md
+│   ├─ 13_astar_dungeon/
+│   ├─ 14_tower_defense/
+│   └─ 15_fps_3d/
+├─ 05/                       ← 第 05 期（第 16~17 题）
+│   ├─ README.md
+│   ├─ 16_rhythm_game/
+│   └─ 17_boss_fight/
 ├─ questions/
-│   ├─ index.md
-│   ├─ L1-controls-and-basics.md   ← 01~04
-│   ├─ L2-game-ui.md               ← 05~08
-│   ├─ L3-system-architecture.md   ← 09~12
-│   ├─ L4-advanced-gameplay.md     ← 13~15
-│   ├─ L5-comprehensive.md         ← 16~17
-│   └─ self-check-anchors.md
-├─ tools/
-│   ├─ check-todos.sh
-│   └─ run-all.sh
-└─ projects/01_… 17_…
+│   ├─ index.md              ← 全部题目索引
+│   └─ self-check-anchors.md ← 全部题目验收锚点
+└─ tools/
+    ├─ check-todos.sh
+    └─ run-all.sh
 ```
+
+> 期目录统一使用两位数字 `01`–`99`；每期内每个题目一个独立文件夹（当前每题就是一个可 F5 运行的 Godot 工程）。后续新增题目时，直接新建下一期（如 `06/`）或在已有期中增加题目文件夹，并在该期 `README.md` 与 `questions/index.md` 登记。
 
 单个工程内部：
 
@@ -81,19 +104,19 @@ practice-godot-4-game-question-bank/
 
 ## 四、怎么用
 
-1. Godot 项目管理器 → 导入 → 选 `projects/0X_xxx/project.godot`。
+1. Godot 项目管理器 → 导入 → 选 `01/01_platformer_move/project.godot`（其他题目同理：`期/题目文件夹/project.godot`）。
 2. **先 F5 跑一遍**：功能是残的（敌人不动、按钮没反应），这就是你要补的地方。
-3. 打开 `questions/Lx-xxx.md` 看本题要求，再打开 `scripts/*.gd` 搜 `TODO V01-1`。
+3. 打开对应期的 `README.md`（如 `01/README.md`）看本题要求，再打开 `scripts/*.gd` 搜 `TODO V01-1`。
 4. 每补完一处，回游戏里对照 `questions/self-check-anchors.md` 的现象验证。
 5. 收尾：实现代码 + 删掉那行 TODO 注释和 `push_warning(...)`。
 
 命令行：
 
 ```bash
-godot --path projects/01_platformer_move                    # 玩
-godot --headless --path projects/01_platformer_move --quit-after 40   # 冒烟（不开窗口）
-bash tools/check-todos.sh                                    # 还剩多少 TODO
-bash tools/run-all.sh /path/to/godot                         # 17 题一起冒烟
+godot --path 01/01_platformer_move                    # 玩
+godot --headless --path 01/01_platformer_move --quit-after 40   # 冒烟（不开窗口）
+bash tools/check-todos.sh                             # 还剩多少 TODO
+bash tools/run-all.sh /path/to/godot                  # 全部题目一起冒烟
 ```
 
 ---
@@ -144,5 +167,25 @@ bash tools/run-all.sh /path/to/godot                         # 17 题一起冒�
 | 暂停后菜单点不了 | 第 08 题：`process_mode` 没设 `WHEN_PAUSED/ALWAYS` |
 | 第 10/12 题报 `Could not find type` | 命令行直接跑且没导入过；用编辑器开一次或跑 `run-all.sh` |
 | 3D 里射线打不到东西 | 第 15 题：`project_ray_normal` 没乘长度，或目标没有 `CollisionShape3D` |
+
+---
+
+## 八、后续加题约定
+
+```text
+01/                  ← 第 01 期（两位数字，01–99）
+├─ README.md         ← 本期题面
+├─ 01_题目1/         ← 每道题一个文件夹，里面是独立 Godot 工程
+└─ 02_题目2/
+02/                  ← 第 02 期
+├─ README.md
+├─ 01_题目1/
+└─ 02_题目2/
+```
+
+- 新增一期：创建下一个两位数字目录（如 `06/`），并在其中放 `README.md` 和本期题目文件夹。
+- 新增一道题：在对应期目录下再建一个题目文件夹，保持独立 Godot 工程，方便单独 F5 运行。
+- `tools/check-todos.sh` 和 `tools/run-all.sh` 会自动扫描 `01`–`99` 期下包含 `project.godot` 的题目文件夹。
+- 登记题目时更新 `questions/index.md`；需要验收锚点时更新 `questions/self-check-anchors.md`。
 
 祝顺利。

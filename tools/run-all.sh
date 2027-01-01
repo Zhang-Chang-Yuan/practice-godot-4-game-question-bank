@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 一键跑全部 17 个工程：先编辑器导入（class_name 工程必需），再无头跑 40 帧看有没有脚本错误
+# 一键跑全部期/工程：先编辑器导入（class_name 工程必需），再无头跑 40 帧看有没有脚本错误
 # 用法: bash tools/run-all.sh /path/to/Godot_v4.x-stable_linux.x86_64
 set -u
 
@@ -15,25 +15,32 @@ ok=0; bad=0; failed=""
 
 "$GODOT" --version
 
-for dir in "$ROOT"/projects/*/; do
-  name="$(basename "$dir")"
-  # 用到 class_name 的工程必须先在编辑器里导入一次，否则首次运行报 Could not find type
-  if grep -rq '^class_name' "$dir" --include='*.gd'; then
-    "$GODOT" --headless --path "$dir" --editor --quit >/dev/null 2>&1
-  fi
+for phase_dir in "$ROOT"/[0-9][0-9]/; do
+  [ -d "$phase_dir" ] || continue
+  phase="$(basename "$phase_dir")"
+  for dir in "$phase_dir"*/; do
+    [ -f "${dir}project.godot" ] || continue
+    name="$(basename "$dir")"
+    label="$phase/$name"
+    project_dir="${dir%/}"
+    # 用到 class_name 的工程必须先在编辑器里导入一次，否则首次运行报 Could not find type
+    if grep -rq '^class_name' "$project_dir" --include='*.gd'; then
+      "$GODOT" --headless --path "$project_dir" --editor --quit >/dev/null 2>&1
+    fi
 
-  out="$("$GODOT" --headless --path "$dir" --quit-after 40 2>&1)"
-  # 过滤掉引擎版本行、空行、TODO 警告（那是故意留的）、回溯缩进行
-  err="$(printf '%s\n' "$out" | grep -viE "^Godot Engine|^$|WARNING: TODO|at: push_warning|GDScript backtrace|^\s+\[[0-9]+\]" | grep -iE "ERROR|SCRIPT ERROR|Parse Error|Invalid")"
+    out="$("$GODOT" --headless --path "$project_dir" --quit-after 40 2>&1)"
+    # 过滤掉引擎版本行、空行、TODO 警告（那是故意留的）、回溯缩进行
+    err="$(printf '%s\n' "$out" | grep -viE "^Godot Engine|^$|WARNING: TODO|at: push_warning|GDScript backtrace|^\s+\[[0-9]+\]" | grep -iE "ERROR|SCRIPT ERROR|Parse Error|Invalid")"
 
-  if [ -n "$err" ]; then
-    bad=$((bad + 1)); failed="$failed $name"
-    echo "✗ $name"
-    printf '%s\n' "$err" | head -8 | sed 's/^/    /'
-  else
-    ok=$((ok + 1))
-    echo "✓ $name"
-  fi
+    if [ -n "$err" ]; then
+      bad=$((bad + 1)); failed="$failed $label"
+      echo "✗ $label"
+      printf '%s\n' "$err" | head -8 | sed 's/^/    /'
+    else
+      ok=$((ok + 1))
+      echo "✓ $label"
+    fi
+  done
 done
 
 echo
