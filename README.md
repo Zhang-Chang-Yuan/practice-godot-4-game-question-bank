@@ -21,27 +21,27 @@
 
 ## 二、17 题一览
 
-| 期 | # | 工程 | 类型 | 难度 | TODO |
+| 期 | # | 工程目录 | 类型 | 难度 | TODO |
 | --- | --- | --- | --- | --- | --- |
-| 01 | 01 | 01_platformer_move | 2D 平台跳跃 | ★★☆☆☆ | 3 |
-| 01 | 02 | 02_coin_collect | 收集/拾取 | ★★☆☆☆ | 3 |
-| 01 | 03 | 03_bullet_shoot | 俯视射击 | ★★☆☆☆ | 4 |
-| 01 | 04 | 04_hit_feedback | 受击反馈（HUD+着色器+镜头） | ★★★☆☆ | 4 |
-| 02 | 05 | 05_main_menu | 主菜单/场景切换 | ★★☆☆☆ | 4 |
-| 02 | 06 | 06_inventory_grid | 背包拖放 | ★★★☆☆ | 3 |
-| 02 | 07 | 07_dialogue_box | 对话系统 | ★★★☆☆ | 4 |
-| 02 | 08 | 08_pause_settings | 暂停与设置 | ★★★☆☆ | 4 |
-| 03 | 09 | 09_game_manager | 全局管理器 | ★★★☆☆ | 4 |
-| 03 | 10 | 10_enemy_fsm | 敌人 AI 状态机 | ★★★★☆ | 3 |
-| 03 | 11 | 11_save_slots | 多存档槽 | ★★★☆☆ | 4 |
-| 03 | 12 | 12_item_resource | 物品资源与掉落 | ★★★☆☆ | 2 |
-| 04 | 13 | 13_astar_dungeon | 地牢寻路 | ★★★★☆ | 3 |
-| 04 | 14 | 14_tower_defense | 塔防 | ★★★★☆ | 3 |
-| 04 | 15 | 15_fps_3d | 3D 第一人称 | ★★★★☆ | 3 |
-| 05 | 16 | 16_rhythm_game | 节奏判定 | ★★★★☆ | 3 |
-| 05 | 17 | 17_boss_fight | Boss 战（综合） | ★★★★★ | 4 |
+| 01 | 01 | `01/questions/01_platformer_move` | 2D 平台跳跃 | ★★☆☆☆ | 3 |
+| 01 | 02 | `01/questions/02_coin_collect` | 收集/拾取 | ★★☆☆☆ | 3 |
+| 01 | 03 | `01/questions/03_bullet_shoot` | 俯视射击 | ★★☆☆☆ | 4 |
+| 01 | 04 | `01/questions/04_hit_feedback` | 受击反馈（HUD+着色器+镜头） | ★★★☆☆ | 4 |
+| 01 | 05 | `01/questions/05_main_menu` | 主菜单/场景切换 | ★★☆☆☆ | 4 |
+| 01 | 06 | `01/questions/06_inventory_grid` | 背包拖放 | ★★★☆☆ | 3 |
+| 01 | 07 | `01/questions/07_dialogue_box` | 对话系统 | ★★★☆☆ | 4 |
+| 01 | 08 | `01/questions/08_pause_settings` | 暂停与设置 | ★★★☆☆ | 4 |
+| 01 | 09 | `01/questions/09_game_manager` | 全局管理器 | ★★★☆☆ | 4 |
+| 01 | 10 | `01/questions/10_enemy_fsm` | 敌人 AI 状态机 | ★★★★☆ | 3 |
+| 01 | 11 | `01/questions/11_save_slots` | 多存档槽 | ★★★☆☆ | 4 |
+| 01 | 12 | `01/questions/12_item_resource` | 物品资源与掉落 | ★★★☆☆ | 2 |
+| 01 | 13 | `01/questions/13_astar_dungeon` | 地牢寻路 | ★★★★☆ | 3 |
+| 01 | 14 | `01/questions/14_tower_defense` | 塔防 | ★★★★☆ | 3 |
+| 01 | 15 | `01/questions/15_fps_3d` | 3D 第一人称 | ★★★★☆ | 3 |
+| 01 | 16 | `01/questions/16_rhythm_game` | 节奏判定 | ★★★★☆ | 3 |
+| 01 | 17 | `01/questions/17_boss_fight` | Boss 战（综合） | ★★★★★ | 4 |
 
-**TODO 合计 58 处。** 每期题面在对应期目录的 `README.md`，验收标准在 `questions/self-check-anchors.md`。
+**TODO 合计 58 处。** 当前 17 题全部归入第 01 期；题面在 `questions/`，验收标准在 `questions/self-check-anchors.md`。
 
 ---
 
@@ -51,42 +51,39 @@
 practice-godot-4-game-question-bank/
 ├─ README.md
 ├─ references.md             ← 16 个 GitHub 游戏仓库 + 官方文档（全部验证过 200）
-├─ 01/                       ← 第 01 期（第 01~04 题）
-│   ├─ README.md             ← 本期题面
-│   ├─ 01_platformer_move/
-│   ├─ 02_coin_collect/
-│   ├─ 03_bullet_shoot/
-│   └─ 04_hit_feedback/
-├─ 02/                       ← 第 02 期（第 05~08 题）
-│   ├─ README.md
-│   ├─ 05_main_menu/
-│   ├─ 06_inventory_grid/
-│   ├─ 07_dialogue_box/
-│   └─ 08_pause_settings/
-├─ 03/                       ← 第 03 期（第 09~12 题）
-│   ├─ README.md
-│   ├─ 09_game_manager/
-│   ├─ 10_enemy_fsm/
-│   ├─ 11_save_slots/
-│   └─ 12_item_resource/
-├─ 04/                       ← 第 04 期（第 13~15 题）
-│   ├─ README.md
-│   ├─ 13_astar_dungeon/
-│   ├─ 14_tower_defense/
-│   └─ 15_fps_3d/
-├─ 05/                       ← 第 05 期（第 16~17 题）
-│   ├─ README.md
-│   ├─ 16_rhythm_game/
-│   └─ 17_boss_fight/
-├─ questions/
-│   ├─ index.md              ← 全部题目索引
-│   └─ self-check-anchors.md ← 全部题目验收锚点
+├─ 01/                       ← 第 01 期（当前 17 题全部归入本期）
+│   └─ questions/            ← 问题父目录
+│       ├─ 01_platformer_move/
+│       ├─ 02_coin_collect/
+│       ├─ 03_bullet_shoot/
+│       ├─ 04_hit_feedback/
+│       ├─ 05_main_menu/
+│       ├─ 06_inventory_grid/
+│       ├─ 07_dialogue_box/
+│       ├─ 08_pause_settings/
+│       ├─ 09_game_manager/
+│       ├─ 10_enemy_fsm/
+│       ├─ 11_save_slots/
+│       ├─ 12_item_resource/
+│       ├─ 13_astar_dungeon/
+│       ├─ 14_tower_defense/
+│       ├─ 15_fps_3d/
+│       ├─ 16_rhythm_game/
+│       └─ 17_boss_fight/
+├─ questions/                ← 题面、题目索引、验收锚点
+│   ├─ index.md
+│   ├─ L1-controls-and-basics.md
+│   ├─ L2-game-ui.md
+│   ├─ L3-system-architecture.md
+│   ├─ L4-advanced-gameplay.md
+│   ├─ L5-comprehensive.md
+│   └─ self-check-anchors.md
 └─ tools/
     ├─ check-todos.sh
     └─ run-all.sh
 ```
 
-> 期目录统一使用两位数字 `01`–`99`；每期内每个题目一个独立文件夹（当前每题就是一个可 F5 运行的 Godot 工程）。后续新增题目时，直接新建下一期（如 `06/`）或在已有期中增加题目文件夹，并在该期 `README.md` 与 `questions/index.md` 登记。
+> 每期使用两位数字目录 `01`–`99`，期下用 `questions/` 作为问题父目录，每道题一个独立文件夹。当前 17 题全部属于第 01 期；后续新增题目时，新建下一期（如 `02/`）并在其下创建 `questions/` 父目录，或继续在第 01 期的 `questions/` 中加题。
 
 单个工程内部：
 
@@ -104,19 +101,19 @@ practice-godot-4-game-question-bank/
 
 ## 四、怎么用
 
-1. Godot 项目管理器 → 导入 → 选 `01/01_platformer_move/project.godot`（其他题目同理：`期/题目文件夹/project.godot`）。
+1. Godot 项目管理器 → 导入 → 选 `01/questions/01_platformer_move/project.godot`（其他题目同理：`期/questions/题目文件夹/project.godot`）。
 2. **先 F5 跑一遍**：功能是残的（敌人不动、按钮没反应），这就是你要补的地方。
-3. 打开对应期的 `README.md`（如 `01/README.md`）看本题要求，再打开 `scripts/*.gd` 搜 `TODO V01-1`。
+3. 打开 `questions/` 下对应题面（如 `questions/L1-controls-and-basics.md`）看本题要求，再打开 `scripts/*.gd` 搜 `TODO V01-1`。
 4. 每补完一处，回游戏里对照 `questions/self-check-anchors.md` 的现象验证。
 5. 收尾：实现代码 + 删掉那行 TODO 注释和 `push_warning(...)`。
 
 命令行：
 
 ```bash
-godot --path 01/01_platformer_move                    # 玩
-godot --headless --path 01/01_platformer_move --quit-after 40   # 冒烟（不开窗口）
-bash tools/check-todos.sh                             # 还剩多少 TODO
-bash tools/run-all.sh /path/to/godot                  # 全部题目一起冒烟
+godot --path 01/questions/01_platformer_move                    # 玩
+godot --headless --path 01/questions/01_platformer_move --quit-after 40   # 冒烟（不开窗口）
+bash tools/check-todos.sh                                       # 还剩多少 TODO
+bash tools/run-all.sh /path/to/godot                            # 全部题目一起冒烟
 ```
 
 ---
@@ -173,19 +170,21 @@ bash tools/run-all.sh /path/to/godot                  # 全部题目一起冒烟
 ## 八、后续加题约定
 
 ```text
-01/                  ← 第 01 期（两位数字，01–99）
-├─ README.md         ← 本期题面
-├─ 01_题目1/         ← 每道题一个文件夹，里面是独立 Godot 工程
-└─ 02_题目2/
-02/                  ← 第 02 期
-├─ README.md
-├─ 01_题目1/
-└─ 02_题目2/
+01/                     ← 第 01 期（两位数字，01–99）
+└─ questions/           ← 问题父目录
+   ├─ 01_platformer_move/
+   ├─ 02_coin_collect/
+   └─ ...
+02/                     ← 后续新增的第 02 期
+└─ questions/
+   ├─ 01_新题目/
+   └─ 02_新题目/
 ```
 
-- 新增一期：创建下一个两位数字目录（如 `06/`），并在其中放 `README.md` 和本期题目文件夹。
-- 新增一道题：在对应期目录下再建一个题目文件夹，保持独立 Godot 工程，方便单独 F5 运行。
-- `tools/check-todos.sh` 和 `tools/run-all.sh` 会自动扫描 `01`–`99` 期下包含 `project.godot` 的题目文件夹。
+- 当前 17 题全部归入 `01/questions/`。
+- 新增一期：创建下一个两位数字目录（如 `02/`），在其下创建 `questions/` 父目录，再把本期题目文件夹放进去。
+- 新增一道题：在对应期的 `questions/` 下再建一个题目文件夹，保持独立 Godot 工程，方便单独 F5 运行。
+- `tools/check-todos.sh` 和 `tools/run-all.sh` 会自动扫描 `01`–`99` 期下 `questions/` 中包含 `project.godot` 的题目文件夹。
 - 登记题目时更新 `questions/index.md`；需要验收锚点时更新 `questions/self-check-anchors.md`。
 
 祝顺利。
