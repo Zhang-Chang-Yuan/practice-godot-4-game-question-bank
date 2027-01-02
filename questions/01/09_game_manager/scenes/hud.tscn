@@ -31,4 +31,4 @@ offset_top = 546.0
 offset_right = 940.0
 offset_bottom = 590.0
 theme_override_colors/font_color = Color(0.9, 0.6, 0.3, 1)
-text = "TODO V09"
+text = "吃宝石 +10 分，走到金色终点进入下一关"

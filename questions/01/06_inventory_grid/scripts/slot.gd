@@ -7,7 +7,7 @@ extends PanelContainer
 ##   _drop_data(at_position, data) → 真的放下时执行交换
 ## 参考：godot-demo-projects/gui/drag_and_drop、don-tnowe/godot-wyvernbox-inventory
 
-## 格子里放的东西：{id, name, color}，null 表示空格
+## 格子里放的东西：{id, name, color}，空字典表示空格
 var item: Dictionary = {}
 
 @onready var icon: ColorRect = $Icon
@@ -30,32 +30,26 @@ func _refresh() -> void:
 
 
 func _get_drag_data(_at_position: Vector2) -> Variant:
-	# TODO V06-1：返回要拖的数据，并给一个跟随鼠标的预览
-	#   if item.is_empty(): return null
-	#   var preview := Label.new()
-	#   preview.text = item["name"]
-	#   preview.add_theme_color_override("font_color", Color(1, 1, 0.6))
-	#   set_drag_preview(preview)             # 这个预览会自动跟着鼠标
-	#   return {"from": self, "item": item}
-	push_warning("TODO V06-1：拖拽数据还没写")
-	return null
+	if item.is_empty():
+		return null
+	var preview := Label.new()
+	preview.text = str(item.get("name", "?"))
+	preview.add_theme_color_override("font_color", Color(1, 1, 0.6))
+	set_drag_preview(preview)
+	return {"from": self, "item": item}
 
 
 func _can_drop_data(_at_position: Vector2, data: Variant) -> bool:
-	# TODO V06-2：判断能不能放
-	#   return data is Dictionary and data.has("item") and data.get("from") != self
-	# 提示：返回 true 时，鼠标经过的格子会显示系统高亮
-	return false
+	return data is Dictionary and data.has("item") and data.get("from") != self
 
 
 func _drop_data(_at_position: Vector2, data: Variant) -> void:
-	# TODO V06-3：交换两个格子的物品
-	#   var from_slot = data["from"]
-	#   var tmp := item                    # 本格当前的（可能为空）
-	#   set_item(from_slot.item)           # 本格拿到对方的
-	#   from_slot.set_item(tmp)            # 对方拿到本格原来的
-	# 进阶：拖到空格是「移动」，拖到有物品的格子是「交换」——上面这段天然都支持
-	push_warning("TODO V06-3：放下还没写")
+	var from_slot = data.get("from")
+	if from_slot == null:
+		return
+	var tmp: Dictionary = item
+	set_item(from_slot.item)
+	from_slot.set_item(tmp)
 
 
 func _get_tooltip(_at_position: Vector2) -> String:

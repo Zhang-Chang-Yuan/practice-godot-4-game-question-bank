@@ -20,11 +20,8 @@ var level_index: int = 0
 
 
 func add_score(amount: int) -> void:
-	# TODO V09-1：加分 + 广播
-	#   score += amount
-	#   score_changed.emit(score)
-	# 说明：宝石被吃掉时调用的就是这里。没有 emit，HUD 永远显示 0。
-	pass
+	score += amount
+	score_changed.emit(score)
 
 
 func reset_run() -> void:
@@ -34,13 +31,11 @@ func reset_run() -> void:
 
 
 func goto_level(index: int, spawn_next: bool = false) -> void:
-	# TODO V09-2：切关卡
-	#   if index < 0 or index >= LEVELS.size():
-	#       push_warning("没有第 %d 关" % index); return
-	#   level_index = index
-	#   get_tree().change_scene_to_file(LEVELS[index])
-	#   切完场景后要发 level_loaded 信号——注意 change_scene_to_file 是延迟生效的，
-	#   想在新场景起来后再发，用 get_tree().process_frame 等一帧：
-	#       await get_tree().process_frame
-	#       level_loaded.emit(level_index, LEVELS[level_index])
-	push_warning("TODO V09-2：关卡切换还没写")
+	if index < 0 or index >= LEVELS.size():
+		push_warning("没有第 %d 关" % index)
+		return
+	level_index = index
+	get_tree().change_scene_to_file(LEVELS[index])
+	# change_scene_to_file 是延迟切换，等一帧让新场景完成 _ready 再广播
+	await get_tree().process_frame
+	level_loaded.emit(level_index, LEVELS[level_index])

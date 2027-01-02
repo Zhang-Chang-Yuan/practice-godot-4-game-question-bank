@@ -16,27 +16,26 @@ var _cd: float = 0.0
 
 func _process(delta: float) -> void:
 	_cd -= delta
-	# TODO V14-2：找目标 + 开火
-	#   if _cd > 0.0: return
-	#   var target := _find_target()
-	#   if target == null: return
-	#   var bullet := BULLET_SCENE.instantiate()
-	#   get_parent().add_child(bullet)
-	#   bullet.setup(global_position, target, damage)
-	#   _cd = cooldown
-	#   queue_redraw()  # 想画个开火闪光的话
-	pass
+	if _cd > 0.0:
+		return
+	var target := _find_target()
+	if target == null:
+		return
+	var bullet := BULLET_SCENE.instantiate()
+	get_parent().add_child(bullet)
+	bullet.setup(global_position, target, damage)
+	_cd = cooldown
 
 
 func _find_target() -> Node2D:
-	# TODO V14-1：在 attack_range 内找最近的敌人
-	#   var best: Node2D = null
-	#   var best_d := attack_range
-	#   for e in get_tree().get_nodes_in_group("enemy"):
-	#       var d := global_position.distance_to(e.global_position)
-	#       if d < best_d: best_d = d; best = e
-	#   return best
-	return null
+	var best: Node2D = null
+	var best_d: float = attack_range
+	for e in get_tree().get_nodes_in_group("enemy"):
+		var d: float = global_position.distance_to(e.global_position)
+		if d < best_d:
+			best_d = d
+			best = e
+	return best
 
 
 func _draw() -> void:

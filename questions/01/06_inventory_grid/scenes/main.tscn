@@ -47,4 +47,4 @@ theme_override_constants/v_separation = 10
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.6, 0.3, 1)
-text = "TODO V06：现在拖不动东西"
+text = "拖动物品到空格移动，拖到有物品的格子交换"

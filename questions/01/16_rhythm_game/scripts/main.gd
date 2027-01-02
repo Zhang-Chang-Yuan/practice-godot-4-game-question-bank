@@ -53,21 +53,16 @@ func _process(delta: float) -> void:
 
 
 func _spawn_due_notes() -> void:
-	# TODO V16-1：按谱面时间生成音符
-	#   音符要在「提前 1 秒」出现，这样它才有时间落到判定线：
-	#   while next_index < CHART.size() and CHART[next_index][0] - 1.0 <= clock:
-	#       var t: float = CHART[next_index][0]
-	#       var lane: int = CHART[next_index][1]
-	#       var n := NOTE_SCENE.instantiate()
-	#       n.lane = lane
-	#       n.position = Vector2(LANE_Y + lane * (LANE_W + LANE_GAP) + 4.0, -40.0)
-	#       n.color = LANE_COLORS[lane]
-	#       n.set_meta("hit_time", t)
-	#       notes_root.add_child(n)
-	#       next_index += 1
-	#   提示：用 while 而不是 if，因为同一时刻可能有多个音符
-	if next_index == 0 and clock > 1.0:
-		hint.text = "TODO V16-1：音符还没生成（应该是从上方掉下来）"
+	while next_index < CHART.size() and CHART[next_index][0] - 1.0 <= clock:
+		var t: float = CHART[next_index][0]
+		var lane: int = CHART[next_index][1]
+		var n := NOTE_SCENE.instantiate()
+		n.lane = lane
+		n.position = Vector2(LANE_Y + lane * (LANE_W + LANE_GAP) + 4.0, -40.0)
+		n.color = LANE_COLORS[lane]
+		n.set_meta("hit_time", t)
+		notes_root.add_child(n)
+		next_index += 1
 
 
 func _check_missed() -> void:
@@ -75,7 +70,7 @@ func _check_missed() -> void:
 	for n in notes_root.get_children():
 		if n.judged:
 			continue
-		if n.position.y - 13.0 > JUDGE_Y + 80.0:
+		if n.position.y + 13.0 > JUDGE_Y + 80.0:
 			n.judged = true
 			_judge_result("MISS")
 			n.queue_free()
@@ -93,27 +88,35 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _hit_lane(lane: int) -> void:
-	# TODO V16-2：按键判定
-	#   var best: Node = null
-	#   var best_d: float = 9999.0
-	#   for n in notes_root.get_children():
-	#       if n.judged or n.lane != lane: continue
-	#       var d: float = absf((n.position.y + 13.0) - JUDGE_Y)
-	#       if d < best_d: best_d = d; best = n
-	#   if best == null:
-	#       空打：什么都不做（也可以扣连击，自己定）
-	#       return
-	#   best.judged = true
-	#   if best_d <= 18.0: _judge_result("PERFECT")
-	#   elif best_d <= 45.0: _judge_result("GOOD")
-	#   elif best_d <= 80.0: _judge_result("BAD")
-	#   else: return                     # 太远不算这一下
-	#   best.queue_free()
-	push_warning("TODO V16-2：按键还没判定")
+	var best: Node = null
+	var best_d: float = 9999.0
+	for n in notes_root.get_children():
+		if n.judged or n.lane != lane:
+			continue
+		var d: float = absf((n.position.y + 13.0) - JUDGE_Y)
+		if d < best_d:
+			best_d = d
+			best = n
+	if best == null:
+		return
+
+	var result: String
+	if best_d <= 18.0:
+		result = "PERFECT"
+	elif best_d <= 45.0:
+		result = "GOOD"
+	elif best_d <= 80.0:
+		result = "BAD"
+	else:
+		return
+
+	best.judged = true
+	_judge_result(result)
+	best.queue_free()
 
 
 func _judge_result(result: String) -> void:
-	# 已实现：计分、连击、判定文字（你只要在 V16-2 里调它）
+	# 已实现：计分、连击、判定文字
 	counts[result] = int(counts[result]) + 1
 	match result:
 		"PERFECT":
@@ -139,10 +142,8 @@ func _judge_result(result: String) -> void:
 
 
 func _update_hud() -> void:
-	# TODO V16-3：刷新分数与连击
-	#   score_label.text = "得分 %d" % score
-	#   combo_label.text = ("%d COMBO" % combo) if combo >= 2 else ""
-	pass
+	score_label.text = "得分 %d" % score
+	combo_label.text = ("%d COMBO" % combo) if combo >= 2 else ""
 
 
 func _finish() -> void:

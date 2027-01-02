@@ -7,16 +7,17 @@ extends CanvasLayer
 
 
 func _ready() -> void:
-	# TODO V09-4：监听 Game 的信号
-	#   Game.score_changed.connect(_on_score_changed)
-	#   Game.level_loaded.connect(_on_level_loaded)
-	#   _on_score_changed(Game.score)      # 进场先同步一次当前分数
-	hint.text = "TODO V09-4：HUD 还没连全局信号"
+	Game.score_changed.connect(_on_score_changed)
+	Game.level_loaded.connect(_on_level_loaded)
+	# 进场先同步一次当前状态，否则初始关卡号会停留在占位文字
+	_on_score_changed(Game.score)
+	_on_level_loaded(Game.level_index, Game.LEVELS[Game.level_index])
+	hint.text = "吃宝石 +10 分，走到金色终点进入下一关"
 
 
 func _on_score_changed(new_score: int) -> void:
 	score_label.text = "得分 %d" % new_score
 
 
-func _on_level_loaded(index: int, level_path: String) -> void:
+func _on_level_loaded(index: int, _level_path: String) -> void:
 	level_label.text = "第 %d 关" % (index + 1)

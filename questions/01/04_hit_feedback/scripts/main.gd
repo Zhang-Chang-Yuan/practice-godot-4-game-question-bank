@@ -18,15 +18,12 @@ var shake: float = 0.0
 
 func _ready() -> void:
 	_build_hearts()
+	hint.text = "按空格 = 受击一次"
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# TODO V04-1：空格受击
-	#   if event.is_action_pressed("ui_accept"):
-	#       _take_damage()
-	# 说明：_unhandled_input 拿到的 event 是输入事件本身，不是「按下动作」，
-	#      必须用 event.is_action_pressed(...) 判断
-	pass
+	if event.is_action_pressed("ui_accept"):
+		_take_damage()
 
 
 func _build_hearts() -> void:
@@ -46,24 +43,28 @@ func _refresh_hearts() -> void:
 
 
 func _take_damage() -> void:
-	# TODO V04-2：扣血 + 刷新 + 受伤反馈
-	#   if hp <= 0: return
-	#   hp -= 1
-	#   _refresh_hearts()
-	#   _flash()          # 屏幕红一下（见下）
-	#   shake = 14.0      # 交给 _process 做抖动
-	#   if hp == 0: hint.text = "HP 归零：按空格可以继续测试（题目不判死亡）"
-	push_warning("TODO V04-2：扣血还没写")
+	if hp <= 0:
+		return
+	hp -= 1
+	_refresh_hearts()
+	_flash()
+	shake = 14.0
+	if hp == 0:
+		hint.text = "HP 归零：按空格可以继续测试（题目不判死亡）"
 
 
 func _flash() -> void:
-	# TODO V04-4：让着色器的 intensity 从 1 平滑回落到 0
-	#   var mat := overlay.material as ShaderMaterial
-	#   mat.set_shader_parameter("intensity", 1.0)
-	#   var tw := create_tween()
-	#   tw.tween_method(func(v: float): mat.set_shader_parameter("intensity", v), 1.0, 0.0, 0.45)
-	# 注意：tween_method 的第一个参数是 Callable，lambda 里别用 mat 之外的临时对象
-	push_warning("TODO V04-4：屏幕闪红还没写")
+	var mat := overlay.material as ShaderMaterial
+	if mat == null:
+		return
+	mat.set_shader_parameter("intensity", 1.0)
+	var tw := create_tween()
+	tw.tween_method(
+		func(v: float) -> void: mat.set_shader_parameter("intensity", v),
+		1.0,
+		0.0,
+		0.45
+	)
 
 
 func _process(delta: float) -> void:

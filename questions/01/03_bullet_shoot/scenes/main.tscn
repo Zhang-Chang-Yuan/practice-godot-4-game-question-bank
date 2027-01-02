@@ -37,4 +37,4 @@ offset_top = 16.0
 offset_right = 940.0
 offset_bottom = 80.0
 theme_override_font_sizes/font_size = 16
-text = "方向键移动 + 转向，按住空格射击。TODO V03 没写完时一发子弹都没有。"
+text = "方向键移动 + 转向，按住空格射击"

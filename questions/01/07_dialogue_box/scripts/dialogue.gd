@@ -16,15 +16,27 @@ const CHARS_PER_SECOND := 28.0
 var data: Dictionary = {}
 var current_id: String = ""
 var typing: bool = false
+var _type_tween: Tween
 
 
 func _ready() -> void:
-	# TODO V07-1：读剧情 JSON
-	#   var raw := FileAccess.get_file_as_string(DATA_PATH)
-	#   data = JSON.parse_string(raw)
-	#   判空 + push_error 后 return
-	#   然后 current_id = data.get("start", "") 并调 _show_node(current_id)
-	push_warning("TODO V07-1：剧情还没加载")
+	var raw := FileAccess.get_file_as_string(DATA_PATH)
+	if raw.is_empty():
+		push_error("找不到剧情数据：" + DATA_PATH)
+		return
+	var parsed = JSON.parse_string(raw)
+	if not (parsed is Dictionary):
+		push_error("剧情 JSON 解析失败：" + DATA_PATH)
+		return
+	data = parsed
+	if not data.has("nodes") or not (data["nodes"] is Dictionary):
+		push_error("剧情 JSON 缺少 nodes 字段")
+		return
+	current_id = str(data.get("start", ""))
+	if current_id.is_empty():
+		_end()
+		return
+	_show_node(current_id)
 
 
 func _show_node(node_id: String) -> void:
@@ -40,20 +52,23 @@ func _show_node(node_id: String) -> void:
 
 	current_id = node_id
 	var node: Dictionary = nodes[node_id]
-	speaker_label.text = node.get("speaker", "")
+	speaker_label.text = str(node.get("speaker", ""))
 	_clear_choices()
 
-	# TODO V07-2：打字机效果
-	#   text_label.text = node.get("text", "")
-	#   text_label.visible_ratio = 0.0
-	#   typing = true
-	#   var chars := text_label.get_total_character_count()
-	#   var tw := create_tween()
-	#   tw.tween_property(text_label, "visible_ratio", 1.0, chars / CHARS_PER_SECOND)
-	#   tw.finished.connect(func(): typing = false; _show_choices(node))
-	# 注意：有 choices 的节点，选项要等打完字再出现，否则玩家会边看边点
-	text_label.text = node.get("text", "")
-	text_label.visible_ratio = 1.0
+	if _type_tween != null and _type_tween.is_valid():
+		_type_tween.kill()
+	text_label.text = str(node.get("text", ""))
+	text_label.visible_ratio = 0.0
+	typing = true
+	var chars := text_label.get_total_character_count()
+	var duration := maxf(float(chars) / CHARS_PER_SECOND, 0.01)
+	_type_tween = create_tween()
+	_type_tween.tween_property(text_label, "visible_ratio", 1.0, duration)
+	_type_tween.finished.connect(_on_typing_finished.bind(node))
+
+
+func _on_typing_finished(node: Dictionary) -> void:
+	typing = false
 	_show_choices(node)
 
 
@@ -64,7 +79,7 @@ func _show_choices(node: Dictionary) -> void:
 		var choices: Array = node["choices"]
 		for i in choices.size():
 			var btn := Button.new()
-			btn.text = choices[i].get("text", "选项 %d" % (i + 1))
+			btn.text = str(choices[i].get("text", "选项 %d" % (i + 1)))
 			btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 			btn.pressed.connect(_on_choice_pressed.bind(choices[i]))
 			choices_box.add_child(btn)
@@ -73,23 +88,29 @@ func _show_choices(node: Dictionary) -> void:
 
 
 func _on_choice_pressed(choice: Dictionary) -> void:
-	# TODO V07-4：跳到选项指向的节点
-	#   _show_node(choice.get("next", ""))
-	push_warning("TODO V07-4：选项跳转还没写")
+	_show_node(str(choice.get("next", "")))
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	# TODO V07-3：继续对话
-	#   if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed):
-	#       if typing:            # 正在打字 → 直接显示全文（跳过动画）
-	#           text_label.visible_ratio = 1.0
-	#           typing = false
-	#           _show_choices(data["nodes"][current_id])
-	#           return
-	#       var n: Dictionary = data.get("nodes", {}).get(current_id, {})
-	#       if not n.has("choices"):
-	#           _show_node(n.get("next", ""))
-	pass
+	var advance: bool = event.is_action_pressed("ui_accept") or (
+		event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
+	)
+	if not advance:
+		return
+	if not data.has("nodes"):
+		return
+
+	if typing:
+		if _type_tween != null and _type_tween.is_valid():
+			_type_tween.kill()
+		text_label.visible_ratio = 1.0
+		typing = false
+		_show_choices(data["nodes"][current_id])
+		return
+
+	var n: Dictionary = data.get("nodes", {}).get(current_id, {})
+	if not n.has("choices"):
+		_show_node(str(n.get("next", "")))
 
 
 func _clear_choices() -> void:
@@ -100,4 +121,6 @@ func _clear_choices() -> void:
 func _end() -> void:
 	speaker_label.text = ""
 	text_label.text = "[i]对话结束[/i]"
+	text_label.visible_ratio = 1.0
+	typing = false
 	tip.text = ""

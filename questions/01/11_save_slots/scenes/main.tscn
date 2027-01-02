@@ -61,4 +61,4 @@ text = "模拟玩一会儿"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.6, 0.3, 1)
-text = "TODO V11：槽位是空的，按钮点了也没反应"
+text = "先点「模拟玩一会儿」，再保存到任意槽位"

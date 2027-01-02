@@ -39,7 +39,7 @@ offset_top = 520.0
 offset_right = 940.0
 offset_bottom = 580.0
 theme_override_colors/font_color = Color(0.9, 0.65, 0.3, 1)
-text = "按空格 = 受击一次（TODO V04 没写完时：血不变、屏幕不红、镜头不抖）"
+text = "按空格 = 受击一次"
 
 [node name="DamageOverlay" type="ColorRect" parent="UI"]
 unique_name_in_owner = true

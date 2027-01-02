@@ -1,14 +1,12 @@
 extends EnemyState
-## 攻击状态（已实现：有前摇、有冷却、打中扣玩家血）
+## 攻击状态：贴近后固定站位，每 0.9 秒造成 1 点伤害
 
 var cooldown: float = 0.0
-var beaten: bool = false
 
 
 func enter(_prev: EnemyState = null) -> void:
 	print("[Enemy] 攻击")
 	cooldown = 0.0
-	beaten = false
 
 
 func update(delta: float) -> void:
@@ -26,7 +24,6 @@ func update(delta: float) -> void:
 	enemy.move_and_slide()
 
 	cooldown -= delta
-	if not beaten and cooldown <= 0.0:
-		beaten = true
+	if cooldown <= 0.0:
 		player.take_hit(1)
 		cooldown = 0.9

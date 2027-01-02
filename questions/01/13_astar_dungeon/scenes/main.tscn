@@ -13,7 +13,7 @@ position = Vector2(120, 480)
 [node name="Enemies" type="Node2D" parent="."]
 
 [node name="Enemy1" parent="Enemies" instance=ExtResource("3_enemy")]
-position = Vector2(820, 150)
+position = Vector2(820, 90)
 
 [node name="Enemy2" parent="Enemies" instance=ExtResource("3_enemy")]
 position = Vector2(850, 470)
@@ -26,4 +26,4 @@ offset_top = 10.0
 offset_right = 940.0
 offset_bottom = 50.0
 theme_override_font_sizes/font_size = 15
-text = "方向键移动。红色敌人应该绕开墙一路追你（TODO V13 没写完时它们不动）"
+text = "方向键移动，红色敌人会绕开墙追你"

@@ -18,27 +18,23 @@ var _switching: bool = false
 
 
 func _ready() -> void:
-	# TODO V05-1：三个按钮连信号
-	#   start_button.pressed.connect(_on_start_pressed)
-	#   continue_button.pressed.connect(_on_continue_pressed)
-	#   quit_button.pressed.connect(_on_quit_pressed)
-	# 进来先把淡入层调透明，避免遮住界面（它现已是 alpha=0，可不动）
+	start_button.pressed.connect(_on_start_pressed)
+	continue_button.pressed.connect(_on_continue_pressed)
+	quit_button.pressed.connect(_on_quit_pressed)
 
-	# TODO V05-2：「继续游戏」有没有存档决定能不能点
-	#   continue_button.disabled = not FileAccess.file_exists(SAVE_FILE)
-	#   并且在 hint 里说明原因（没有存档 → 灰着）
-	hint.text = "TODO V05：按钮都还没连"
+	var has_save := FileAccess.file_exists(SAVE_FILE)
+	continue_button.disabled = not has_save
+	hint.text = "检测到存档，可以继续游戏" if has_save else "没有找到存档，无法继续游戏"
 
 
 func _on_start_pressed() -> void:
-	# TODO V05-3：开始游戏 = 淡出 + 切场景
-	#   if _switching: return
-	#   _switching = true
-	#   var tw := create_tween()
-	#   tw.tween_property(fade, "color:a", 1.0, 0.35)
-	#   await tw.finished
-	#   get_tree().change_scene_to_file(GAME_SCENE)
-	push_warning("TODO V05-3：开始游戏还没写")
+	if _switching:
+		return
+	_switching = true
+	var tw := create_tween()
+	tw.tween_property(fade, "color:a", 1.0, 0.35)
+	await tw.finished
+	get_tree().change_scene_to_file(GAME_SCENE)
 
 
 func _on_continue_pressed() -> void:
@@ -47,9 +43,7 @@ func _on_continue_pressed() -> void:
 
 
 func _on_quit_pressed() -> void:
-	# TODO V05-4：退出游戏
-	#   get_tree().quit()
-	push_warning("TODO V05-4：退出还没写")
+	get_tree().quit()
 
 
 func _go_to_game() -> void:

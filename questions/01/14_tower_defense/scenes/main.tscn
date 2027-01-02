@@ -42,4 +42,4 @@ offset_top = 540.0
 offset_right = 940.0
 offset_bottom = 590.0
 theme_override_colors/font_color = Color(0.9, 0.6, 0.3, 1)
-text = "点地图上的蓝色方块造塔（40 金）。TODO V14 没写完时：敌人不出现、塔不射击"
+text = "点地图上的蓝色方块造塔（40 金）"

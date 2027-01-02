@@ -13,7 +13,5 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	# TODO V03-4：让子弹飞
-	#   position += direction * speed * delta
-	# 说明：子弹是 Area2D，不受物理影响，必须自己改 position
-	pass
+	# Area2D 不受物理引擎推动，沿着发射方向手动移动。
+	position += direction * speed * delta

@@ -26,34 +26,42 @@ var items: Array[ItemData] = []
 
 func _ready() -> void:
 	kill_button.pressed.connect(_on_kill_pressed)
-	# TODO V12-1：扫描并加载所有物品资源
-	#   var dir := DirAccess.open(DIR_PATH)
-	#   if dir == null: push_error("目录打不开"); return
-	#   dir.list_dir_begin()
-	#   var file := dir.get_next()
-	#   while file != "":
-	#       if not dir.current_is_dir() and file.ends_with(".tres"):
-	#           var res := ResourceLoader.load("%s/%s" % [DIR_PATH, file]) as ItemData
-	#           if res != null: items.append(res)
-	#       file = dir.get_next()
-	#   dir.list_dir_end()
-	#   加载完把 hint 清空
-	push_warning("TODO V12-1：物品还没加载")
+	var dir := DirAccess.open(DIR_PATH)
+	if dir == null:
+		push_error("物品目录打不开：" + DIR_PATH)
+		hint.text = "物品目录打不开"
+		return
+
+	dir.list_dir_begin()
+	var file := dir.get_next()
+	while file != "":
+		if not dir.current_is_dir() and file.ends_with(".tres"):
+			var res := ResourceLoader.load("%s/%s" % [DIR_PATH, file]) as ItemData
+			if res != null:
+				items.append(res)
+		file = dir.get_next()
+	dir.list_dir_end()
+	hint.text = ""
 
 
 func _on_kill_pressed() -> void:
 	if items.is_empty():
 		return
-	# TODO V12-2：按 drop_weight 权重随机抽一件
-	#   算法：累加总权重 → randf() * 总权重 → 从头减，减到 < 0 就是它
-	#   var total := 0.0
-	#   for it in items: total += it.drop_weight
-	#   var roll := randf() * total
-	#   var picked: ItemData = items[0]
-	#   for it in items:
-	#       roll -= it.drop_weight
-	#       if roll <= 0.0: picked = it; break
-	push_warning("TODO V12-2：掉落抽取还没写")
+
+	var total := 0.0
+	for it in items:
+		total += it.drop_weight
+	if total <= 0.0:
+		return
+
+	var roll := randf() * total
+	var picked: ItemData = items[0]
+	for it in items:
+		roll -= it.drop_weight
+		if roll <= 0.0:
+			picked = it
+			break
+	_log_drop(picked)
 
 
 func _log_drop(item: ItemData) -> void:

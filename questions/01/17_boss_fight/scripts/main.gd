@@ -20,9 +20,14 @@ var playing: bool = true
 
 func _ready() -> void:
 	add_to_group("battle")
-	# 结算后会把场景树暂停；设成 ALWAYS 才能继续响应 R 重开
+	# 结算后会把场景树暂停；Main 必须 ALWAYS 才能继续响应 R 重开，
+	# 但玩家和 Boss（以及它们生成的子弹）要显式设成 PAUSABLE，暂停时才会真的停住。
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	player.process_mode = Node.PROCESS_MODE_PAUSABLE
+	boss.process_mode = Node.PROCESS_MODE_PAUSABLE
+
 	best_score = _load_best()
+	hint.text = "WASD 移动，按住空格射击；结算后按 R 重开"
 	update_hud()
 
 
@@ -40,16 +45,16 @@ func update_hud() -> void:
 
 
 func game_over(win: bool) -> void:
-	# TODO V17-3：结算
-	#   if not playing: return
-	#   playing = false
-	#   result_label.text = "胜利！得分 %d（最佳 %d）" % [score, maxi(best_score, score)]
-	#   if score > best_score:
-	#       best_score = score
-	#       _save_best(best_score)
-	#   get_tree().paused = true
-	#   暂停后仍能按 R 重开：Main 已经在 _ready 里设了 PROCESS_MODE_ALWAYS（不用你管）
-	push_warning("TODO V17-3：结算还没写")
+	if not playing:
+		return
+	playing = false
+	var best_now := maxi(best_score, score)
+	var prefix := "胜利！" if win else "失败！"
+	result_label.text = "%s得分 %d（最佳 %d）" % [prefix, score, best_now]
+	if score > best_score:
+		best_score = score
+		_save_best(best_score)
+	get_tree().paused = true
 
 
 func _input(event: InputEvent) -> void:
@@ -60,7 +65,6 @@ func _input(event: InputEvent) -> void:
 
 
 func _load_best() -> int:
-	# TODO V17-4：读最佳成绩
 	if not FileAccess.file_exists(SAVE_PATH):
 		return 0
 	var d = JSON.parse_string(FileAccess.get_file_as_string(SAVE_PATH))

@@ -18,12 +18,10 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		# TODO V15-1：鼠标视角
-		#   rotate_y(-event.relative.x * mouse_sensitivity)              # 左右：转整个身体
-		#   camera.rotate_x(-event.relative.y * mouse_sensitivity)       # 上下：只转相机
-		#   camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-85), deg_to_rad(85))
-		# 注意：上下必须 clamp，否则会翻跟头；左右不要 clamp
-		pass
+		# 左右：转整个身体；上下：只转相机，并限制俯仰角
+		rotate_y(-event.relative.x * mouse_sensitivity)
+		camera.rotate_x(-event.relative.y * mouse_sensitivity)
+		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
 
 	if event.is_action_pressed("ui_accept"):
 		_shoot()
@@ -34,23 +32,26 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# TODO V15-2：WASD 移动（注意是「相对朝向」的移动）
-	#   var input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	#   var dir := (transform.basis * Vector3(input.x, 0, input.y)).normalized()
-	#   velocity.x = dir.x * speed
-	#   velocity.z = dir.z * speed
-	#   velocity.y -= 9.8 * delta        # 简单重力，避免飘
-	#   move_and_slide()
-	pass
+	# 把 2D 输入按角色当前朝向转换成 3D 水平移动方向
+	var input := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+	var dir := (transform.basis * Vector3(input.x, 0.0, input.y)).normalized()
+	velocity.x = dir.x * speed
+	velocity.z = dir.z * speed
+
+	# 简单重力：落地时清零，避免穿过地面
+	if not is_on_floor():
+		velocity.y -= 9.8 * delta
+	else:
+		velocity.y = 0.0
+	move_and_slide()
 
 
 func _shoot() -> void:
-	# TODO V15-3：从屏幕中心（准星）打一条射线
-	#   var center := get_viewport().get_visible_rect().size * 0.5
-	#   var from := camera.project_ray_origin(center)
-	#   var to := from + camera.project_ray_normal(center) * 100.0
-	#   var q := PhysicsRayQueryParameters3D.create(from, to)
-	#   var hit := get_world_3d().direct_space_state.intersect_ray(q)
-	#   var body = hit.get("collider")
-	#   if body != null and body.is_in_group("target"): body.hit()
-	push_warning("TODO V15-3：射击射线还没写")
+	var center := get_viewport().get_visible_rect().size * 0.5
+	var from := camera.project_ray_origin(center)
+	var to := from + camera.project_ray_normal(center) * 100.0
+	var query := PhysicsRayQueryParameters3D.create(from, to)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	var body = hit.get("collider")
+	if body != null and body.is_in_group("target"):
+		body.hit()

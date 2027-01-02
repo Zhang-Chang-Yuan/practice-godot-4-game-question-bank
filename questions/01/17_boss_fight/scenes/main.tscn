@@ -59,4 +59,4 @@ offset_top = 548.0
 offset_right = 940.0
 offset_bottom = 590.0
 theme_override_colors/font_color = Color(0.9, 0.6, 0.3, 1)
-text = "WASD 移动，按住空格射击（自动瞄准 Boss）。TODO V17 没写完时：Boss 不放弹幕、打不死"
+text = "WASD 移动，按住空格射击；结算后按 R 重开"

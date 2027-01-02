@@ -18,7 +18,11 @@ const SETTINGS_PATH := "user://settings.json"
 
 
 func _ready() -> void:
-	# 暂停菜单在暂停时也要能响应输入 → 必须设成 ALWAYS
+	# Main 自身需要暂停后仍能接收 Esc；玩家显式设成可暂停，暂停时就会停下。
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	$Player.process_mode = Node.PROCESS_MODE_PAUSABLE
+
+	# 暂停菜单只在暂停时工作，但暂停状态下仍然能够响应输入。
 	pause_menu.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 
 	resume_button.pressed.connect(_set_paused.bind(false))
@@ -26,26 +30,20 @@ func _ready() -> void:
 	volume.value_changed.connect(_on_volume_changed)
 	fullscreen.toggled.connect(_on_fullscreen_toggled)
 
-	# TODO V08-1：启动时读设置并应用
-	#   _load_settings()
-	#   _apply_volume(volume.value)
-	#   fullscreen.set_pressed_no_signal(bool(...))
-	push_warning("TODO V08-1：设置还没读")
+	_load_settings()
+	_apply_volume(volume.value)
+	vol_label.text = "音量：%d%%" % int(volume.value)
+	fullscreen.set_pressed_no_signal(fullscreen.button_pressed)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
-		# TODO V08-2：Esc 切换暂停
-		#   _set_paused(not get_tree().paused)
-		push_warning("TODO V08-2：暂停还没写")
+		_set_paused(not get_tree().paused)
 
 
 func _set_paused(paused: bool) -> void:
-	# TODO V08-3：真正暂停
-	#   get_tree().paused = paused
-	#   pause_menu.visible = paused
-	# 想一想：为什么玩家节点不需要设 process_mode？因为默认 INHERIT，父级暂停它就停。
-	push_warning("TODO V08-3：暂停状态切换还没写")
+	get_tree().paused = paused
+	pause_menu.visible = paused
 
 
 func _on_volume_changed(value: float) -> void:
@@ -63,10 +61,10 @@ func _apply_volume(value: float) -> void:
 
 
 func _on_fullscreen_toggled(on: bool) -> void:
-	# TODO V08-4：切换全屏
-	#   DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED)
-	#   然后 _save_settings()
-	push_warning("TODO V08-4：全屏切换还没写")
+	DisplayServer.window_set_mode(
+		DisplayServer.WINDOW_MODE_FULLSCREEN if on else DisplayServer.WINDOW_MODE_WINDOWED
+	)
+	_save_settings()
 
 
 func _save_settings() -> void:

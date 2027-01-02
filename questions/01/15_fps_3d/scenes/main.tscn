@@ -71,4 +71,4 @@ offset_top = 14.0
 offset_right = 900.0
 offset_bottom = 70.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-text = "WASD 移动，鼠标看，左键/空格开枪，Esc 释放鼠标。TODO V15 没写完时：视角不动、人也动不了。"
+text = "WASD 移动，鼠标看，左键/空格开枪，Esc 释放鼠标"

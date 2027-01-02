@@ -37,4 +37,4 @@ offset_top = 540.0
 offset_right = 940.0
 offset_bottom = 590.0
 theme_override_colors/font_color = Color(0.9, 0.6, 0.3, 1)
-text = "靠近红色敌人：它应该从「巡逻」变成「追击」，贴近后「攻击」（TODO V10 没写完时它只会来回巡逻）"
+text = "靠近红色敌人：巡逻 → 追击 → 攻击"

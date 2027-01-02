@@ -15,11 +15,9 @@ var aim: Vector2 = Vector2.RIGHT
 
 func _ready() -> void:
 	add_to_group("player")
-	# TODO V03-1：开火链路的准备
-	#   1) 让冷却 Timer 一开始就"可用"：cooldown.start()
-	#      （也可以不 start，改成 ready 时不挡第一发——两种都行，自己想清楚）
-	#   2) 连上 cooldown.timeout 到 _on_cooldown_timeout
-	pass
+	# 每次开火后只冷却一次，到点自动停止；初始为停止状态，所以第一发可以立刻打出。
+	cooldown.one_shot = true
+	cooldown.timeout.connect(_on_cooldown_timeout)
 
 
 func _physics_process(_delta: float) -> void:
@@ -32,26 +30,28 @@ func _physics_process(_delta: float) -> void:
 		aim = dir.normalized()
 		rotation = aim.angle()
 
-	# TODO V03-2：按空格开火（受冷却限制）
-	#   if Input.is_action_pressed("ui_accept") and cooldown.is_stopped():
-	#       _shoot()
-	pass
+	# 按住空格时，只要冷却结束就继续开火。
+	if Input.is_action_pressed("ui_accept") and cooldown.is_stopped():
+		_shoot()
 
 
 func _shoot() -> void:
-	# TODO V03-3：生成一颗子弹
-	#   var bullet := BULLET_SCENE.instantiate() as Area2D
-	#   bullet.direction = aim
-	#   bullet.global_position = muzzle.global_position
-	#   bullet.rotation = aim.angle()
-	#   get_parent().add_child(bullet)        # 关键：挂到父节点，子弹才不会跟着玩家转
-	#   bullet.body_entered.connect(_on_bullet_hit)   # Area2D 打物理体；打靶子用 area_entered
-	#   cooldown.start()
-	push_warning("TODO V03-3：射击还没写")
+	var bullet := BULLET_SCENE.instantiate() as Area2D
+	bullet.direction = aim
+	bullet.rotation = aim.angle()
+
+	# 挂到玩家父节点（Main），避免子弹继承玩家的移动和旋转。
+	get_parent().add_child(bullet)
+	bullet.global_position = muzzle.global_position
+
+	bullet.area_entered.connect(_on_bullet_hit)
+	cooldown.start()
 
 
-func _on_bullet_hit(_body: Node2D) -> void:
-	pass
+func _on_bullet_hit(area: Area2D) -> void:
+	if area.has_method("hit"):
+		# 命中后的处理交给 Main，玩家只负责开火。
+		get_parent().register_hit(area)
 
 
 func _on_cooldown_timeout() -> void:

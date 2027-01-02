@@ -6,6 +6,8 @@ extends Node2D
 
 @onready var goal: Area2D = %Goal
 
+var _leaving: bool = false
+
 
 func _ready() -> void:
 	# 终点区域需要一个碰撞形状（场景里 Shape 节点是空的，用代码补一个矩形）
@@ -17,8 +19,12 @@ func _ready() -> void:
 
 
 func _on_goal_entered(body: Node2D) -> void:
-	# TODO V09-3：到达终点 → 让 GameManager 去下一关
-	#   if not body.is_in_group("player"): return
-	#   var next := Game.level_index + 1
-	#   已经是最后一关就弹回第 1 关（并重置分数），否则 goto_level(next)
-	push_warning("TODO V09-3：终点还没接")
+	if not body.is_in_group("player") or _leaving:
+		return
+	_leaving = true
+	var next := Game.level_index + 1
+	if next >= Game.LEVELS.size():
+		Game.reset_run()
+		Game.goto_level(0)
+	else:
+		Game.goto_level(next)

@@ -76,4 +76,4 @@ offset_top = 16.0
 offset_right = 900.0
 offset_bottom = 80.0
 theme_override_font_sizes/font_size = 16
-text = "← → 左右移动，空格跳跃（TODO V01 没写完时，你会直接掉到地上不动）"
+text = "← → 左右移动，空格跳跃"

@@ -13,16 +13,16 @@ var states: Dictionary = {}
 
 
 func _ready() -> void:
-	# TODO V10-1：收集状态子节点并启动
-	#   for c in get_children():
-	#       if c is EnemyState:
-	#           states[c.name] = c
-	#           c.enemy = enemy
-	#           c.machine = self
-	#   current = states.get(initial_state)
-	#   if current == null: push_error("没有初始状态"); return
-	#   current.enter()
-	push_warning("TODO V10-1：状态机还没启动")
+	for c in get_children():
+		if c is EnemyState:
+			states[String(c.name)] = c
+			c.enemy = enemy
+			c.machine = self
+	current = states.get(initial_state)
+	if current == null:
+		push_error("没有初始状态：" + initial_state)
+		return
+	current.enter()
 
 
 func _physics_process(delta: float) -> void:
@@ -31,11 +31,11 @@ func _physics_process(delta: float) -> void:
 
 
 func change_state(next_name: String) -> void:
-	# TODO V10-2：切换状态（同第 12 题思路，但这里状态类叫 EnemyState）
-	#   var next: EnemyState = states.get(next_name)
-	#   if next == null or next == current: return
-	#   current.exit()
-	#   var prev := current
-	#   current = next
-	#   current.enter(prev)
-	push_warning("TODO V10-2：change_state 还没写")
+	var next: EnemyState = states.get(next_name)
+	if next == null or next == current:
+		return
+	var prev := current
+	if prev != null:
+		prev.exit()
+	current = next
+	current.enter(prev)

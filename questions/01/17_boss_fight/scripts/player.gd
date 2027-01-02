@@ -17,6 +17,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	# Player 可能先于 Boss 完成 _ready，第一次没拿到就延迟解析
+	if not is_instance_valid(boss):
+		boss = get_tree().get_first_node_in_group("boss")
+
 	var dir := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	velocity = dir * speed
 	move_and_slide()
@@ -30,9 +34,10 @@ func _physics_process(delta: float) -> void:
 
 func _fire() -> void:
 	var b := BULLET_SCENE.instantiate()
-	b.global_position = global_position
 	b.direction = (boss.global_position - global_position).normalized()
+	b.process_mode = Node.PROCESS_MODE_PAUSABLE
 	get_parent().add_child(b)
+	b.global_position = global_position
 
 
 func take_hit(amount: int) -> void:

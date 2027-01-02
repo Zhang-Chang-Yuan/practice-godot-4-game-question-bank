@@ -27,18 +27,15 @@ var astar: AStarGrid2D
 
 func _ready() -> void:
 	add_to_group("dungeon")
-	# TODO V13-1：建 AStarGrid2D 并把墙标成不可走
-	#   astar = AStarGrid2D.new()
-	#   astar.region = Rect2i(0, 0, GRID_W, GRID_H)
-	#   astar.cell_size = Vector2(CELL, CELL)
-	#   astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
-	#   astar.update()
-	#   for y in GRID_H:
-	#       for x in GRID_W:
-	#           if MAP[y][x] == "#":
-	#               astar.set_point_solid(Vector2i(x, y), true)
-	#   顺序：先 region/cell_size 再 update()，最后 set_point_solid
-	push_warning("TODO V13-1：astar 还没建")
+	astar = AStarGrid2D.new()
+	astar.region = Rect2i(0, 0, GRID_W, GRID_H)
+	astar.cell_size = Vector2(CELL, CELL)
+	astar.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	astar.update()
+	for y in GRID_H:
+		for x in GRID_W:
+			if MAP[y][x] == "#":
+				astar.set_point_solid(Vector2i(x, y), true)
 
 
 func world_to_cell(p: Vector2) -> Vector2i:

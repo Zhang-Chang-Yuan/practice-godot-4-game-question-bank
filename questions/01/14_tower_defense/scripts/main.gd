@@ -28,11 +28,13 @@ var in_wave: bool = false
 @onready var towers: Node2D = %Towers
 @onready var spawner: Timer = %Spawner
 @onready var hud: Label = %HUD
+@onready var hint: Label = %Hint
 
 
 func _ready() -> void:
 	add_to_group("level")
 	spawner.timeout.connect(_on_spawn_tick)
+	hint.text = "点地图上的蓝色方块造塔（40 金）"
 	_start_wave()
 	_refresh_hud()
 	queue_redraw()
@@ -47,18 +49,24 @@ func _start_wave() -> void:
 
 
 func _on_spawn_tick() -> void:
-	# TODO V14-3：按波次刷怪
-	#   if wave_left <= 0:
-	#       spawner.stop()
-	#       in_wave = false
-	#       等 2 秒后 _start_wave()（用 get_tree().create_timer(2.0).timeout.connect(_start_wave)）
-	#       return
-	#   var e := ENEMY_SCENE.instantiate()
-	#   e.global_position = waypoints[0]
-	#   enemies.add_child(e)
-	#   wave_left -= 1
-	#   _refresh_hud()
-	push_warning("TODO V14-3：刷怪还没写")
+	if wave_left <= 0:
+		_end_wave()
+		return
+
+	var e := ENEMY_SCENE.instantiate()
+	e.global_position = waypoints[0]
+	enemies.add_child(e)
+	wave_left -= 1
+	_refresh_hud()
+
+	if wave_left <= 0:
+		_end_wave()
+
+
+func _end_wave() -> void:
+	spawner.stop()
+	in_wave = false
+	get_tree().create_timer(2.0).timeout.connect(_start_wave)
 
 
 func pay_gold(amount: int) -> void:
@@ -75,6 +83,10 @@ func lose_life() -> void:
 		wave = 0
 		for e in enemies.get_children():
 			e.queue_free()
+		for t in towers.get_children():
+			t.queue_free()
+		_used_slots.clear()
+		queue_redraw()
 		_start_wave()
 
 
@@ -100,6 +112,7 @@ func _try_build(pos: Vector2) -> void:
 			t.global_position = slots[i]
 			towers.add_child(t)
 			_refresh_hud()
+			queue_redraw()
 			return
 
 

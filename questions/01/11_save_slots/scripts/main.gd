@@ -22,6 +22,8 @@ var _row_labels: Array[Label] = []
 func _ready() -> void:
 	play_button.pressed.connect(_on_play)
 	_build_rows()
+	_refresh_state()
+	hint.text = "先点「模拟玩一会儿」，再保存到任意槽位"
 
 
 func _build_rows() -> void:
@@ -78,42 +80,62 @@ func _slot_file(i: int) -> String:
 
 
 func _on_save_pressed(i: int) -> void:
-	# TODO V11-1：保存到第 i 号槽
-	#   var data := progress.duplicate()
-	#   data["saved_at"] = Time.get_datetime_string_from_system(false, true)   # 可读时间
-	#   var f := FileAccess.open(_slot_file(i), FileAccess.WRITE)
-	#   if f == null: hint.text = "写文件失败"; return
-	#   f.store_string(JSON.stringify(data, "\t"))
-	#   f.close()
-	#   _refresh_all()
-	#   hint.text = "已保存到槽 %d" % (i + 1)
-	push_warning("TODO V11-1：保存还没写")
+	var data: Dictionary = progress.duplicate()
+	data["saved_at"] = Time.get_datetime_string_from_system(false, true)
+	var f := FileAccess.open(_slot_file(i), FileAccess.WRITE)
+	if f == null:
+		hint.text = "写文件失败"
+		return
+	f.store_string(JSON.stringify(data, "\t"))
+	f.close()
+	_refresh_all()
+	hint.text = "已保存到槽 %d" % (i + 1)
 
 
 func _on_load_pressed(i: int) -> void:
-	# TODO V11-2：读取第 i 号槽，覆盖 progress
-	#   var path := _slot_file(i)
-	#   if not FileAccess.file_exists(path): hint.text = "槽 %d 是空的" % (i+1); return
-	#   var d = JSON.parse_string(FileAccess.get_file_as_string(path))
-	#   if d is Dictionary:
-	#       progress = {"level": int(d.get("level", 1)), "score": int(d.get("score", 0)), "seconds": int(d.get("seconds", 0))}
-	#       _refresh_state(); hint.text = "已读取槽 %d" % (i+1)
-	push_warning("TODO V11-2：读取还没写")
+	var path := _slot_file(i)
+	if not FileAccess.file_exists(path):
+		hint.text = "槽 %d 是空的" % (i + 1)
+		return
+	var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not (d is Dictionary):
+		hint.text = "槽 %d 的存档损坏" % (i + 1)
+		return
+	progress = {
+		"level": int(d.get("level", 1)),
+		"score": int(d.get("score", 0)),
+		"seconds": int(d.get("seconds", 0)),
+	}
+	_refresh_state()
+	hint.text = "已读取槽 %d" % (i + 1)
 
 
 func _on_delete_pressed(i: int) -> void:
-	# TODO V11-3：删除第 i 号槽
-	#   var path := _slot_file(i)
-	#   if FileAccess.file_exists(path): DirAccess.remove_absolute(path)
-	#   _refresh_all()
-	#   hint.text = "已删除槽 %d" % (i + 1)
-	push_warning("TODO V11-3：删除还没写")
+	var path := _slot_file(i)
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
+	_refresh_all()
+	hint.text = "已删除槽 %d" % (i + 1)
 
 
 func _refresh_all() -> void:
-	# TODO V11-4：刷新三行文字
-	#   有存档 → "槽 1　第 3 关 · 得分 360 · 02:15 · 2026-12-27 10:20:31"
-	#   没存档 → "槽 2　空"
-	#   提示：seconds 记得换算成 mm:ss；saved_at 直接用存档里存的字符串
 	for i in _row_labels.size():
-		_row_labels[i].text = "槽 %d　…（TODO V11-4）" % (i + 1)
+		var path := _slot_file(i)
+		if not FileAccess.file_exists(path):
+			_row_labels[i].text = "槽 %d　空" % (i + 1)
+			continue
+		var d = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if not (d is Dictionary):
+			_row_labels[i].text = "槽 %d　存档损坏" % (i + 1)
+			continue
+		var seconds := int(d.get("seconds", 0))
+		var mm := int(seconds / 60)
+		var ss := seconds % 60
+		_row_labels[i].text = "槽 %d　第 %d 关 · 得分 %d · %02d:%02d · %s" % [
+			i + 1,
+			int(d.get("level", 1)),
+			int(d.get("score", 0)),
+			mm,
+			ss,
+			str(d.get("saved_at", "")),
+		]
